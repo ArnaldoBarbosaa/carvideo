@@ -13,8 +13,12 @@ jobs:
           bash ../ci/part1.sh
           bash ../ci/part2.sh
           bash ../ci/part3.sh
+          bash ../ci/part4.sh
           find . -type f | sort
       - name: Instalar XcodeGen
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_INSTALL_CLEANUP: "1"
         run: brew install xcodegen
       - name: Gerar projeto Xcode
         working-directory: CarVideo
